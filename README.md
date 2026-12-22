@@ -41,7 +41,8 @@ CMD ["python", "/app/app.py"]
 ## Build / publish
 
 CI ([`.github/workflows/build.yml`](.github/workflows/build.yml)) builds and pushes both
-architectures on any change to the `Dockerfile`, and on manual dispatch. To bump a
+architectures on any change to the `Dockerfile` or the workflow, and on manual dispatch. It does not push
+an image with a critical vulnerability that has a fix ([shared actions](https://github.com/Marck/actions)). To bump a
 dependency, edit the pinned versions in the [`Dockerfile`](Dockerfile) and push to `main`.
 
 Locally (podman, multi-arch):
