@@ -15,11 +15,8 @@ fails outright on clusters that restrict egress to PyPI.
 
 ## Contents
 
-| package | version |
-|---|---|
-| python | 3.15-slim |
-| requests | 2.32.5 |
-| cryptography | 51.0.1 |
+- Python: the base image in the [`Dockerfile`](Dockerfile)
+- `requests` and `cryptography`: the versions in [`requirements.txt`](requirements.txt)
 
 ## Usage
 
@@ -41,9 +38,15 @@ CMD ["python", "/app/app.py"]
 ## Build / publish
 
 CI ([`.github/workflows/build.yml`](.github/workflows/build.yml)) builds and pushes both
-architectures on any change to the `Dockerfile` or the workflow, and on manual dispatch. It does not push
-an image with a critical vulnerability that has a fix ([shared actions](https://github.com/Marck/actions)). A weekly check scans the published image for high and critical vulnerabilities that have a fix: it starts a rebuild without the build cache for system packages, and opens an issue for anything else. To bump a
-dependency, edit the pinned versions in the [`Dockerfile`](Dockerfile), raise the image tag in the workflow and this README, and merge to `main`.
+architectures on any change to the `Dockerfile`, `requirements.txt` or the workflow, and on
+manual dispatch. It does not push an image with a critical vulnerability that has a fix
+([shared actions](https://github.com/Marck/actions)). A weekly check scans the published image
+for high and critical vulnerabilities that have a fix: it starts a rebuild without the build
+cache for system packages, and opens an issue for anything else.
+
+Renovate updates the packages in `requirements.txt`: minor and patch versions by itself once the
+build passes, major versions through a PR. The image tag stays the same for these updates, so pin
+the digest to follow them.
 
 Locally (podman, multi-arch):
 
