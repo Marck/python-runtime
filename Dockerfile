@@ -8,10 +8,12 @@ LABEL org.opencontainers.image.source="https://github.com/Marck/python-runtime" 
       org.opencontainers.image.description="python:3.15-slim with requests + cryptography preinstalled" \
       org.opencontainers.image.licenses="MIT"
 
-RUN pip install --no-cache-dir \
-      'requests==2.32.5' \
-      'cryptography==51.0.1' \
- && rm -rf /root/.cache
+# Versions live in requirements.txt, so Renovate can update them. The import check
+# stops a broken update from being published, on every architecture.
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt \
+ && python -c 'import requests; from cryptography.hazmat.primitives.ciphers import Cipher' \
+ && rm -rf /root/.cache /tmp/requirements.txt
 
 # No ENTRYPOINT/CMD override — inherits the python base default. Consumers set their own
 # command (e.g. a chart's `command: ["python", "/scripts/app.py"]`).

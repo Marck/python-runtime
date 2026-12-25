@@ -1,6 +1,6 @@
 name: build image
 
-# Builds and pushes the multi-arch python-runtime image on Dockerfile changes and on
+# Builds and pushes the multi-arch python-runtime image on changes to the image and on
 # manual dispatch.
 on:
   push:
@@ -9,6 +9,7 @@ on:
     branches: [main, "renovate/**"]
     paths:
       - "Dockerfile"
+      - "requirements.txt"
       - ".github/workflows/build.yml"
   workflow_dispatch:
     inputs:
