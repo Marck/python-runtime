@@ -10,7 +10,7 @@ LABEL org.opencontainers.image.source="https://github.com/Marck/python-runtime" 
 
 RUN pip install --no-cache-dir \
       'requests==2.32.5' \
-      'cryptography==49.0.0' \
+      'cryptography==51.0.1' \
  && rm -rf /root/.cache
 
 # No ENTRYPOINT/CMD override — inherits the python base default. Consumers set their own
