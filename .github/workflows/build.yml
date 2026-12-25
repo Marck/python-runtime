@@ -40,7 +40,7 @@ jobs:
           image: ${{ env.IMAGE }}
           platforms: linux/amd64,linux/arm64
           tags: |
-            type=raw,value=1.1.0
+            type=raw,value=1.2.0
             type=raw,value=latest
           push: ${{ !startsWith(github.ref, 'refs/heads/renovate/') }}
           no-cache: ${{ inputs.no-cache || false }}
