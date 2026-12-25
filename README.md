@@ -43,6 +43,8 @@ manual dispatch. It does not push an image with a critical vulnerability that ha
 ([shared actions](https://github.com/Marck/actions)). A weekly check scans the published image
 for high and critical vulnerabilities that have a fix: it starts a rebuild without the build
 cache for system packages, and opens an issue for anything else.
+Tick a box in that issue to let Renovate install an update it is holding back; `renovate.yml`
+passes it on.
 
 Renovate updates the packages in `requirements.txt`: minor and patch versions by itself once the
 build passes, major versions through a PR. The image tag stays the same for these updates, so pin
