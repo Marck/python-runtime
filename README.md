@@ -42,7 +42,7 @@ CMD ["python", "/app/app.py"]
 
 CI ([`.github/workflows/build.yml`](.github/workflows/build.yml)) builds and pushes both
 architectures on any change to the `Dockerfile` or the workflow, and on manual dispatch. It does not push
-an image with a critical vulnerability that has a fix ([shared actions](https://github.com/Marck/actions)). To bump a
+an image with a critical vulnerability that has a fix ([shared actions](https://github.com/Marck/actions)). A weekly check scans the published image for high and critical vulnerabilities that have a fix: it starts a rebuild without the build cache for system packages, and opens an issue for anything else. To bump a
 dependency, edit the pinned versions in the [`Dockerfile`](Dockerfile) and push to `main`.
 
 Locally (podman, multi-arch):
